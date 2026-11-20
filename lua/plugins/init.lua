@@ -53,6 +53,12 @@ return {
       "jmbuhr/otter.nvim",
       "nvim-treesitter/nvim-treesitter",
     },
+    opts = {
+      codeRunner = {
+        enabled = true,
+        default_method = "molten",
+      },
+    },
   },
   {
   "GCBallesteros/jupytext.nvim",
@@ -62,11 +68,27 @@ return {
   },
   {
     'MeanderingProgrammer/render-markdown.nvim',
+    lazy = false,     -- we don't want to lazy load VimTeX
     dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.nvim' },            -- if you use the mini.nvim suite
     -- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.icons' },        -- if you use standalone mini plugins
     -- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' }, -- if you prefer nvim-web-devicons
     ---@module 'render-markdown'
     ---@type render.md.UserConfig
-    opts = {},
+    opts = {
+      code = {
+        -- keep the closing ``` line intact so Molten's output (attached to it) stays visible
+        border = "none",
+      },
+    },
+  },
+  {
+    "benlubas/molten-nvim",
+    lazy = false,
+    version = "^1.0.0", -- use version <2.0.0 to avoid breaking changes
+    build = ":UpdateRemotePlugins",
+    init = function()
+        -- this is an example, not a default. Please see the readme for more configuration options
+        vim.g.molten_output_win_max_height = 12
+    end,
   },
 }
