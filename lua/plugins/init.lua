@@ -91,4 +91,9 @@ return {
         vim.g.molten_output_win_max_height = 12
     end,
   },
+  {
+      "R-nvim/R.nvim",
+      -- Only required if you also set defaults.lazy = true
+      lazy = false
+  },
 }
